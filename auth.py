@@ -42,11 +42,11 @@ def get_instance_url():
     authenticate()      # ✅ Always fetch fresh token
     return instance_url
 
-def n7_auth_token() -> str:
+# def n7_auth_token() -> str:
     n7authurl = N7URL+"security/user/authenticate"
     payload = {
-        "userName":yogeshpraj380.b0e290e59f49@agentforce.com ,
-        "password":yogi1234PmtpNk6FVZIAsKd1MDmIMTLZ
+        "userName": USERNAME,
+        "password": PASSWORD
     }
 
     response = requests.post(
