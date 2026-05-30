@@ -57,9 +57,12 @@ async def mcp_handler(request: Request):
         req_id = body.get("id")
         params = body.get("params", {})
 
+
         if req_id is None:
-            logger.info(f"Received notification: {method} — ignoring")
-            return Response(status_code=204)
+         req_id = "debug"
+       # if req_id is None:
+        #    logger.info(f"Received notification: {method} — ignoring")
+         #   return Response(status_code=204)
 
         if method is None:
             return JSONResponse(

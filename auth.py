@@ -11,10 +11,13 @@ USERNAME = os.getenv("SALESFORCE_USERNAME")
 PASSWORD = os.getenv("SALESFORCE_PASSWORD")
 
 
+
+
 access_token = None
 instance_url = None
 
 def authenticate():
+    print("🔥 AUTH FUNCTION EXECUTED 🔥")
     global access_token, instance_url
 
     response = requests.post(
@@ -35,30 +38,12 @@ def authenticate():
     instance_url = response["instance_url"]
 
 def get_access_token():
-    authenticate()      # ✅ Always fetch fresh token
+    authenticate()
+    print("Access Token",access_token)# ✅ Always fetch fresh token
     return access_token
 
 def get_instance_url():
     authenticate()      # ✅ Always fetch fresh token
+    print("Instance URL",instance_url)
     return instance_url
 
-# def n7_auth_token() -> str:
-    n7authurl = N7URL+"security/user/authenticate"
-    payload = {
-        "userName": USERNAME,
-        "password": PASSWORD
-    }
-
-    response = requests.post(
-        n7authurl,
-        json=payload,
-        headers={"Content-Type": "application/json"}
-    )
-    response.raise_for_status()
-
-    token = response.headers.get("Authorization")
-
-    if not token:
-        raise ValueError("Authorization token not found in response headers.")
-
-    return token
