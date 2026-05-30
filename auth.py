@@ -42,6 +42,7 @@ def authenticate():
 
     print(f"AUTH_STATUS_CODE: {response.status_code}")
     print(f"AUTH_RESPONSE_TEXT: {response.text}")
+    print("CLIENT_ID_START:", CLIENT_ID[:15])
 
     try:
         data = response.json()
