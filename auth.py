@@ -10,15 +10,24 @@ CLIENT_SECRET = os.getenv("SALESFORCE_CLIENT_SECRET")
 USERNAME = os.getenv("SALESFORCE_USERNAME")
 PASSWORD = os.getenv("SALESFORCE_PASSWORD")
 
-
-
-
 access_token = None
 instance_url = None
 
+
 def authenticate():
-    print("🔥 AUTH FUNCTION EXECUTED 🔥")
     global access_token, instance_url
+
+    print("🔥 AUTH FUNCTION EXECUTED 🔥")
+    print(f"TOKEN_URL: {TOKEN_URL}")
+    print(f"USERNAME: {USERNAME}")
+
+    print(f"CLIENT_ID_EXISTS: {CLIENT_ID is not None}")
+    print(f"CLIENT_SECRET_EXISTS: {CLIENT_SECRET is not None}")
+
+    if PASSWORD:
+        print(f"PASSWORD_LENGTH: {len(PASSWORD)}")
+    else:
+        print("PASSWORD_LENGTH: PASSWORD IS NONE")
 
     response = requests.post(
         TOKEN_URL,
@@ -29,21 +38,31 @@ def authenticate():
             "username": USERNAME,
             "password": PASSWORD
         }
-    ).json()
+    )
 
-    if "access_token" not in response:
-        raise Exception(f"Auth failed: {response}")
+    print(f"AUTH_STATUS_CODE: {response.status_code}")
+    print(f"AUTH_RESPONSE_TEXT: {response.text}")
 
-    access_token = response["access_token"]
-    instance_url = response["instance_url"]
+    try:
+        data = response.json()
+    except Exception as e:
+        raise Exception(f"Failed to parse auth response: {response.text}")
+
+    if "access_token" not in data:
+        raise Exception(f"Auth failed: {data}")
+
+    access_token = data["access_token"]
+    instance_url = data["instance_url"]
+
+    print("✅ ACCESS TOKEN RECEIVED")
+    print(f"INSTANCE_URL: {instance_url}")
+
 
 def get_access_token():
     authenticate()
-    print("Access Token",access_token)# ✅ Always fetch fresh token
     return access_token
 
-def get_instance_url():
-    authenticate()      # ✅ Always fetch fresh token
-    print("Instance URL",instance_url)
-    return instance_url
 
+def get_instance_url():
+    authenticate()
+    return instance_url
